@@ -28,14 +28,26 @@ a{color:inherit}
 button,input,select,textarea{font:inherit}
 
 /* ENVELOPE INTRO */
-.envelope-scene{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#17200e;transition:opacity .65s ease,visibility .65s ease}
+.envelope-scene{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;isolation:isolate;overflow:hidden;overscroll-behavior:contain;background:#17200e;transition:opacity .65s ease,visibility .65s ease}
+.envelope-scene::before{content:"";position:absolute;inset:-48px;z-index:-2;background-image:var(--envelope-backdrop,none);background-repeat:no-repeat;background-size:cover;background-position:center 38%;filter:blur(32px);opacity:.72;pointer-events:none}
+.envelope-scene::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(23,32,14,.08) 0%,rgba(14,21,9,.46) 100%);pointer-events:none}
 .envelope-scene.gone{opacity:0;visibility:hidden;pointer-events:none}
-.envelope-art-frame{position:relative;display:block;width:min(100vw,56.285vh);height:min(100vh,177.667vw);width:min(100vw,56.285dvh);height:min(100dvh,177.667vw);padding:0;border:0;background:transparent;cursor:pointer;isolation:isolate;color:#fff7ed;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.envelope-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.envelope-art-frame{position:relative;display:block;width:min(100vw,56.285vh);height:min(100vh,177.667vw);width:min(100vw,56.285dvh);height:min(100dvh,177.667vw);max-width:100%;max-height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;cursor:pointer;isolation:isolate;overflow:hidden;color:#fff7ed;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.envelope-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .envelope-art-frame:focus-visible{outline:3px solid #f5efe7;outline-offset:-5px}
 .envelope-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:radial-gradient(ellipse at top,#526340,#17200e);font-family:Georgia,serif}
 .envelope-fallback strong{font-size:clamp(24px,7vw,42px);font-style:italic;font-weight:400}
 .envelope-fallback .fallback-envelope{display:grid;place-items:center;width:85%;aspect-ratio:1.4;background:linear-gradient(145deg,#891b3a,#4c081e);border-radius:8px;box-shadow:0 12px 24px #0005;font-size:32px}
+/* Wide screens: preserve the original portrait artwork; extend its atmosphere across the screen. */
+@media (min-aspect-ratio:1/1){
+  .envelope-art-frame{width:auto;height:min(calc(100vh - 32px),177.667vw);height:min(calc(100dvh - 32px),177.667vw);aspect-ratio:600/1066;border-radius:12px;box-shadow:0 18px 65px rgba(0,0,0,.38)}
+  .envelope-scene::before{filter:blur(44px);opacity:.68}
+}
+/* Phones: full portrait composition, no cropping or legacy top offset. */
+@media (max-aspect-ratio:1/1){
+  .envelope-scene{padding:0}
+  .envelope-scene::before{filter:blur(24px);opacity:.82}
+}
 .envelope-scene.opening .envelope-art-frame{animation:approvedOpen .65s ease both}
 @keyframes approvedOpen{to{transform:scale(1.025);opacity:0}}
 @media(prefers-reduced-motion:reduce){.envelope-scene{transition:none}.envelope-scene.opening .envelope-art-frame{animation:none}}
@@ -206,7 +218,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 @media(max-width:560px){
   .section{padding-left:20px;padding-right:20px}.row{grid-template-columns:82px 1fr}.form{grid-template-columns:1fr}.full{grid-column:auto}
   .btn-ghost{margin:10px 0 0}.invite-card{top:58px;height:225px}.envelope.open .invite-card{transform:translateY(-125px)}
-  .seal{top:158px}.gate-kicker{margin-bottom:10px}.envelope-scene{padding-top:44px}
+  .seal{top:158px}.gate-kicker{margin-bottom:10px}
   .couple-photo-wrap{padding-bottom:18px}
   .couple-main{width:100%;max-width:none}
   .couple-polaroid{width:78%;max-width:290px;margin-top:-20px}
@@ -214,7 +226,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.flap,.invite-card,.seal,.envelope-scene{transition-duration:.01ms!important}}
 </style>
 </head>
-<body class="locked" data-site-revision="20261201-envelope">
+<body class="locked" data-site-revision="20261201-responsive-envelope">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -437,6 +449,12 @@ loadWeddingPhotos().catch((error)=>console.error("Wedding photos:",error));
 
 const scene=document.getElementById("envelopeScene");
 const openBtn=document.getElementById("openInvitation");
+const introArt=openBtn.querySelector(".envelope-art");
+if(introArt){
+  const backdrop=()=>scene.style.setProperty("--envelope-backdrop",'url("'+introArt.getAttribute("src")+'")');
+  if(introArt.complete&&introArt.naturalWidth>0)backdrop();
+  else introArt.addEventListener("load",backdrop,{once:true});
+}
 
 function openEnvelope(){
   if(scene.classList.contains("opening"))return;
