@@ -226,7 +226,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.flap,.invite-card,.seal,.envelope-scene{transition-duration:.01ms!important}}
 </style>
 </head>
-<body class="locked" data-site-revision="20261201-responsive-envelope">
+<body class="locked" data-site-revision="20261202-rsvp">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -390,17 +390,20 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
       <div>
         <p class="eyebrow">rsvp</p>
         <h2 style="font-size:clamp(2.8rem,7vw,5.2rem);line-height:.95;margin:.25em 0">Будете с нами?</h2>
-        <p class="note">Форму уже подготовили визуально. Следующим шагом подключим сохранение ответов гостей, чтобы они автоматически собирались в одну таблицу.</p>
+        <p class="note">Пожалуйста, подтвердите своё присутствие, чтобы мы могли подготовить праздник с заботой о каждом госте.</p>
       </div>
-      <form class="form" id="rsvpForm">
-        <label>Имя и фамилия<input required name="name" placeholder="Ваше имя"></label>
+      <form class="form" id="rsvpForm" method="post" action="https://script.google.com/macros/s/AKfycbzMAOmmkdAuMfFmcOq7Ujx8y9eVoI0EnrNYakhwNJeQIpzzSr9S1VOfw7eaAISFi9OpKQ/exec" accept-charset="UTF-8">
+        <input type="hidden" name="submission_id" value="">
+        <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <label>Имя и фамилия<input required name="name" maxlength="150" autocomplete="name" placeholder="Ваше имя"></label>
         <label>Сможете присутствовать?<select required name="attendance"><option value="">Выберите</option><option>Да, с радостью</option><option>К сожалению, нет</option><option>Пока не уверен(а)</option></select></label>
         <label>Будете с парой?<select name="plus"><option>Нет</option><option>Да</option></select></label>
-        <label>Пищевые ограничения<input name="diet" placeholder="Аллергии / ограничения"></label>
-        <label class="full">Любимая песня<input name="song" placeholder="Исполнитель — название"></label>
-        <label class="full">Комментарий<textarea rows="4" name="comment"></textarea></label>
+        <label>Пищевые ограничения<input name="diet" maxlength="500" placeholder="По желанию"></label>
+        <label class="full">Любимая песня<input name="song" maxlength="300" placeholder="Исполнитель — название"></label>
+        <label class="full">Комментарий<textarea rows="4" name="comment" maxlength="1500"></textarea></label>
+        <p class="full note">Ваши ответы нужны только для организации свадьбы и сохраняются в закрытой таблице. Пищевые ограничения, песню и комментарий можно не указывать.</p>
         <button class="btn btn-light full" type="submit">Отправить ответ</button>
-        <p class="full note" id="status"></p>
+        <p class="full note" id="status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -480,10 +483,38 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,60000);
 
-document.getElementById("rsvpForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  document.getElementById("status").textContent="Спасибо! Подключение автоматического сохранения ответов будет следующим шагом.";
+const rsvpForm=document.getElementById("rsvpForm");
+const rsvpStatus=document.getElementById("status");
+const rsvpButton=rsvpForm.querySelector('button[type="submit"]');
+const submissionField=rsvpForm.elements.namedItem("submission_id");
+function makeSubmissionId(){
+  return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"
+    ?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2);
+}
+if(!submissionField.value)submissionField.value=makeSubmissionId();
+let rsvpSubmitting=false;
+rsvpForm.addEventListener("submit",e=>{
+  if(rsvpSubmitting){e.preventDefault();return;}
+  if(!rsvpForm.elements.namedItem("name").value.trim()){
+    e.preventDefault();
+    rsvpStatus.textContent="Пожалуйста, укажите имя и фамилию.";
+    rsvpForm.elements.namedItem("name").focus();return;
+  }
+  rsvpSubmitting=true;
+  rsvpButton.disabled=true;
+  rsvpStatus.textContent="Отправляем ваш ответ…";
 });
+window.addEventListener("pageshow",()=>{
+  rsvpSubmitting=false;
+  rsvpButton.disabled=false;
+  rsvpStatus.textContent="";
+});
+if(location.hash==="#rsvp"){
+  scene.classList.add("gone");
+  scene.setAttribute("aria-hidden","true");
+  document.body.classList.remove("locked");
+  requestAnimationFrame(()=>document.getElementById("rsvp").scrollIntoView());
+}
 </script>
 </body>
 </html>
