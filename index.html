@@ -5,7 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="theme-color" content="#6f172d">
-<title>Олег & Дарья — 24.07.2027</title>
+<title>Олег &amp; Дарья — приглашение на свадьбу</title>
+<meta name="description" content="24 июля 2027 года • Будем счастливы разделить этот день с вами!">
+<link rel="canonical" href="https://6np7n6b2r9-a11y.github.io/our-wedding/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Олег &amp; Дарья — приглашение на свадьбу">
+<meta property="og:description" content="24 июля 2027 года • Будем счастливы разделить этот день с вами!">
+<meta property="og:url" content="https://6np7n6b2r9-a11y.github.io/our-wedding/">
+<meta property="og:image" content="https://6np7n6b2r9-a11y.github.io/our-wedding/assets/invitation-preview.jpg">
+<meta property="og:image:secure_url" content="https://6np7n6b2r9-a11y.github.io/our-wedding/assets/invitation-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="1066">
+<meta property="og:image:alt" content="Бордовый конверт. Олег и Дарья">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Олег &amp; Дарья — приглашение на свадьбу">
+<meta name="twitter:description" content="24 июля 2027 года • Будем счастливы разделить этот день с вами!">
+<meta name="twitter:image" content="https://6np7n6b2r9-a11y.github.io/our-wedding/assets/invitation-preview.jpg">
 <style>
 :root{
   --burg:#741a31;
@@ -222,9 +239,70 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
   .couple-photo-wrap{max-width:320px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.flap,.invite-card,.seal,.envelope-scene{transition-duration:.01ms!important}}
+
+/* Final readability and responsive spacing pass */
+.hero h1{font-size:clamp(3.15rem,11vw,9.5rem);line-height:1.02}
+.hero-inner{width:100%;padding:clamp(36px,7vw,82px) 20px}
+.hero-date{font-size:clamp(1.2rem,3vw,1.55rem)}
+.section{padding-block:clamp(58px,8vw,112px)}
+.intro h2,.section-head h2,.dress h2,.venue-info h2,.couple-copy h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.08;overflow-wrap:break-word}
+.rsvp h2{line-height:1.08!important;font-size:clamp(2.25rem,5.4vw,4.9rem)!important}
+.section-head{margin-bottom:clamp(24px,4vw,42px)}
+.rsvp-grid,.dress,.venue,.route-grid,.faq,.form{min-width:0}
+.rsvp-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,60px)}
+.form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form label{min-width:0;font-size:.9rem;line-height:1.5}
+.form input,.form select,.form textarea{font-size:1rem;min-height:48px;min-width:0}
+.form textarea{resize:vertical}
+.form [hidden]{display:none!important}
+.form input::placeholder,.form textarea::placeholder{color:#e1cfd0;opacity:.85}
+.form select:disabled{opacity:.65}
+.note{color:#f4e9df;font-size:.94rem}
+.rsvp-deadline{font-size:1rem;line-height:1.6;padding:15px 17px;border-left:2px solid #d6d0a4;background:#ffffff0b;color:#fff5eb}
+.rsvp-deadline strong{white-space:normal}
+.route-section .section-head p:last-child{color:#d8ccc4}
+.dark .section-head p:last-child{color:#e7d8cb}
+.route-card{min-width:0}
+.route-labels{gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+.btn{text-align:center;line-height:1.35;padding-top:12px;padding-bottom:12px}
+.btn:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.venue-info{min-width:0;overflow-wrap:break-word}
+@media(max-width:800px){
+  .rsvp-grid,.dress,.venue{grid-template-columns:minmax(0,1fr)}
+  .rsvp-grid,.dress{gap:30px}
+  .venue-info{padding:40px 24px}
+  .venue-visual{min-height:clamp(240px,60vw,410px)}
+  .section{padding-inline:24px}
+  .palette{gap:15px}
+}
+@media(max-width:560px){
+  .section{padding:52px 20px}
+  .hero h1{font-size:clamp(2.9rem,11.5vw,4.5rem);line-height:1.06}
+  .hero-inner{padding:36px 18px 46px}
+  .hero-line{margin:17px auto}
+  .hero-date{margin:12px 0}
+  .countdown{margin:20px auto;gap:8px}
+  .count-item{min-width:74px;padding:10px}
+  .count-item strong{font-size:1.5rem}
+  .lead{margin:18px auto 22px}
+  .hero-inner .btn{display:flex;max-width:320px;margin:10px auto 0}
+  .row{grid-template-columns:66px minmax(0,1fr);gap:14px;padding:20px 0}
+  .time{font-size:1.4rem}
+  .row h3,.route-card h3{font-size:1.45rem;line-height:1.2}
+  .route-card{padding:19px}
+  .route-labels{font-size:.66rem}
+  .route-card .btn,.route-section>.btn{width:100%}
+  .swatch span{width:68px;height:68px;border-width:5px}
+  .swatch small{font-size:.76rem}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .form .full{grid-column:1/-1}
+  .faq summary{font-size:1.3rem;line-height:1.35}
+  footer{padding:48px 20px}
+}
+
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-single-photo">
+<body class="locked" data-site-revision="20261202-final-review">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -255,7 +333,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
       <div class="count-item"><strong id="cdHours">—</strong><span>часов</span></div>
       <div class="count-item"><strong id="cdMinutes">—</strong><span>минут</span></div>
     </div>
-    <p class="lead">Бордо, олива, свечи и лесной воздух. Мы хотим, чтобы этот вечер был тёплым, живым и немного арт.</p>
+    <p class="lead">Скоро мы станем семьёй. Будем счастливы разделить этот особенный день с вами.</p>
     <a class="btn btn-light" href="#rsvp">Подтвердить участие</a>
     <a class="btn btn-ghost" href="#program">Программа дня</a>
   </div>
@@ -265,7 +343,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
   <section class="section center intro">
     <p class="eyebrow" style="color:var(--burg)">дорогие родные и друзья</p>
     <h2>Приглашаем вас прожить этот день вместе с нами</h2>
-    <p>Лесная площадка, выездная церемония, живые цветы, высокие свечи, глубокое бордо и оливковые оттенки. Нам хочется создать не формальный банкет, а красивый, тёплый вечер с людьми, которые для нас важны.</p>
+    <p>В этот особенный день нам хочется собрать рядом самых близких людей. Приглашаем вас стать частью нашей истории, разделить нашу радость и вместе создать тёплые воспоминания.</p>
   </section>
 
   <section class="section couple-story" id="about">
@@ -276,7 +354,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
     </div>
     <div class="couple-copy">
       <p class="eyebrow" style="color:var(--burg)">Олег & Дарья</p>
-      <h2>До встречи в нашем самом важном дне</h2>
+      <h2>До встречи в самый важный для нас день</h2>
       <p>24 июля 2027 года мы хотим собрать рядом людей, которые для нас важны. Будем счастливы разделить этот день с вами.</p>
     </div>
   </section>
@@ -290,8 +368,8 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
     <div class="timeline">
       <div class="row"><div class="time">15:00</div><div><h3>Сбор гостей</h3><p>Welcome-бар, музыка, первые фотографии и лёгкие закуски.</p></div></div>
       <div class="row"><div class="time">16:00</div><div><h3>Выездная регистрация</h3><p>Церемония на природе рядом с основной площадкой.</p></div></div>
-      <div class="row"><div class="time">17:00</div><div><h3>Свадебный ужин</h3><p>Ужин, тосты, свечи, цветы и вечерняя программа.</p></div></div>
-      <div class="row"><div class="time">18:30</div><div><h3>Первый танец</h3><p>Танцпол, тёплый свет, подсветка деревьев и музыка до ночи.</p></div></div>
+      <div class="row"><div class="time">17:00</div><div><h3>Свадебный ужин</h3><p>Ужин, поздравления и вечерняя программа.</p></div></div>
+      <div class="row"><div class="time">18:30</div><div><h3>Первый танец</h3><p>Наш первый танец и продолжение праздничного вечера.</p></div></div>
     </div>
   </section>
 
@@ -386,12 +464,13 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
       <div>
         <p class="eyebrow">rsvp</p>
         <h2 style="font-size:clamp(2.8rem,7vw,5.2rem);line-height:.95;margin:.25em 0">Будете с нами?</h2>
-        <p class="note">Пожалуйста, подтвердите своё присутствие, чтобы мы могли подготовить праздник с заботой о каждом госте.</p>
+        <p class="note">Пожалуйста, сообщите, сможете ли вы присутствовать, чтобы мы могли подготовить праздник с заботой о каждом госте.</p>
+        <p class="rsvp-deadline">Ждём ваш ответ до <strong><time datetime="2027-06-24">24 июня 2027 года</time></strong>.</p>
       </div>
       <form class="form" id="rsvpForm" method="post" action="https://script.google.com/macros/s/AKfycbzMAOmmkdAuMfFmcOq7Ujx8y9eVoI0EnrNYakhwNJeQIpzzSr9S1VOfw7eaAISFi9OpKQ/exec" accept-charset="UTF-8">
         <input type="hidden" name="submission_id" value="">
         <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-        <label>Имя и фамилия<input required name="name" maxlength="150" autocomplete="name" placeholder="Ваше имя"></label>
+        <label>Имя и фамилия<input required name="name" maxlength="150" autocomplete="name" placeholder="Ваше имя и фамилия"></label>
         <label>Сможете присутствовать?<select required name="attendance"><option value="">Выберите</option><option>Да, с радостью</option><option>К сожалению, нет</option><option>Пока не уверен(а)</option></select></label>
         <label class="full">Будете с парой?<select name="plus" id="rsvpPlus" aria-controls="partnerField"><option>Нет</option><option>Да</option></select></label>
         <label class="full" id="partnerField" hidden>Имя и фамилия сопровождающего<input name="partner_name" id="rsvpPartner" maxlength="150" placeholder="Например, Иван Иванов" disabled></label>
@@ -414,7 +493,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 </footer>
 
 <script>
-const config={weddingDate:"2027-07-24T00:00:00"};
+const config={weddingDate:"2027-07-24T00:00:00+04:00"};
 
 async function readImagePayload(parts){
   const texts=await Promise.all(parts.map(async (path)=>{
