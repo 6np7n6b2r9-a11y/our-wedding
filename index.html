@@ -38,22 +38,23 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:UKIJTor,Arial,sans-serif;overflow-x:hidden}
 body.locked{overflow:hidden}
-h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1,h2,h3,.serif{font-family:UKIJTor,Arial,sans-serif;font-weight:400}
 a{color:inherit}
 button,input,select,textarea{font:inherit}
 
 /* BORDEAUX & WHITE — envelope trial */
-@font-face{font-family:UKIJLocal;src:local("UKIJ Tor");font-style:normal;font-weight:400 700;font-display:swap}
+/* UKIJ Tor — Uyghur Computer Science Association / Tursun Sultan. LGPL; https://ukij.org/fonts/ */
+@font-face{font-family:UKIJTor;src:local("UKIJ Tor"),local("UKIJTor"),url("https://cdn.jsdelivr.net/gh/neouyghur/fonts-for-uyghur-arabic-script@master/ukij%20fonts/UKIJTor.ttf") format("truetype"),url("https://raw.githubusercontent.com/neouyghur/fonts-for-uyghur-arabic-script/master/ukij%20fonts/UKIJTor.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 .envelope-scene{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#fff;color:#741a31;overflow:hidden;overscroll-behavior:contain;transition:opacity .45s ease,visibility .45s ease}
 .envelope-scene.gone{opacity:0;visibility:hidden;pointer-events:none}
-.envelope-art-frame{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(17px,4vh,35px);width:min(100%,480px,78dvh);padding:0;border:0;background:transparent;color:inherit;cursor:pointer;text-align:center;font-family:UKIJLocal,Arial,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.envelope-art-frame{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(17px,4vh,35px);width:min(100%,480px,78dvh);padding:0;border:0;background:transparent;color:inherit;cursor:pointer;text-align:center;font-family:UKIJTor,Arial,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .envelope-art-frame:focus-visible{outline:2px solid #741a31;outline-offset:14px;border-radius:6px}
 .script-names{display:block;width:100%;height:auto}
 .envelope-title{display:block;width:92%;max-width:460px;transition:opacity .25s}
 .envelope-caption{font-size:clamp(12px,2.6vw,15px);letter-spacing:.18em;text-transform:uppercase;color:#741a31}
-.envelope-date{font-family:UKIJLocal,Arial,sans-serif;font-size:12px;letter-spacing:.2em}
+.envelope-date{font-family:UKIJTor,Arial,sans-serif;font-size:12px;letter-spacing:.2em}
 .envelope-box{position:relative;display:block;width:100%;aspect-ratio:1.56;perspective:1100px;isolation:isolate}
 .envelope-back{position:absolute;inset:0;background:#591327;border-radius:3px;box-shadow:0 15px 38px #47101e22}
 .envelope-card{position:absolute;z-index:2;left:6%;right:6%;top:4%;height:90%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8%;background:#fff;border:1px solid #e7d6da;box-shadow:0 3px 13px #47101e15;color:#741a31;transition:transform .65s cubic-bezier(.2,.65,.3,1);will-change:transform}
@@ -64,7 +65,7 @@ button,input,select,textarea{font:inherit}
 .envelope-pocket:before{background:#7f2039;clip-path:polygon(0 0,50% 49%,0 100%)}
 .envelope-pocket:after{background:#67152c;clip-path:polygon(100% 0,50% 49%,100% 100%)}
 .envelope-flap{position:absolute;z-index:4;inset:0 0 39%;background:#8a2840;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .55s ease;backface-visibility:visible}
-.envelope-seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;background:#601327;color:#fff;border:1px solid #ad6476;box-shadow:0 3px 8px #47101e55;transition:opacity .2s;letter-spacing:.08em;font:italic clamp(16px,4vw,30px) Georgia,serif}
+.envelope-seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;background:#601327;color:#fff;border:1px solid #ad6476;box-shadow:0 3px 8px #47101e55;transition:opacity .2s;letter-spacing:.08em;font:italic clamp(16px,4vw,30px) UKIJTor,Arial,sans-serif}
 .envelope-scene.opening .envelope-title{opacity:0}
 .envelope-scene.opening .envelope-seal{opacity:0}
 .envelope-scene.opening .envelope-flap{transform:rotateX(180deg);animation:flapLayer .55s forwards}
@@ -83,17 +84,17 @@ button,input,select,textarea{font:inherit}
   padding:24px clamp(20px,6vw,80px)
 }
 .nav a{color:#fff;text-decoration:none;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
-.brand{font:1.2rem Georgia,serif!important;letter-spacing:.08em!important;text-transform:none!important}
+.brand{font:1.2rem UKIJTor,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:none!important}
 .links{display:flex;gap:24px}
 .hero-inner{position:relative;z-index:2;margin:auto;text-align:center;max-width:980px;padding:80px 20px}
 .eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:.7rem;font-weight:700}
 .hero h1{font-size:clamp(4.6rem,15vw,10.4rem);line-height:.8;margin:.18em 0 .16em}
 .amp{font-style:italic;color:#d6d0a4}
-.hero-date{font:1.55rem Georgia,serif;letter-spacing:.09em}
+.hero-date{font:1.55rem UKIJTor,Arial,sans-serif;letter-spacing:.09em}
 .lead{max-width:650px;margin:20px auto 26px;line-height:1.8;color:#f4e9df}
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px auto}
 .count-item{min-width:84px;padding:13px;background:transparent}
-.count-item strong{display:block;font:1.8rem Georgia,serif}
+.count-item strong{display:block;font:1.8rem UKIJTor,Arial,sans-serif}
 .count-item span{font-size:.61rem;letter-spacing:.13em;text-transform:uppercase;color:#f5e9df}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;font-weight:700;font-size:.84rem}
 .btn-light{background:var(--cream);color:var(--burg-deep)}
@@ -118,7 +119,7 @@ button,input,select,textarea{font:inherit}
 .dark .section-head p:last-child{color:#e7d8cb99}
 .timeline{max-width:980px;position:relative;z-index:1}
 .row{display:grid;grid-template-columns:130px 1fr;gap:25px;padding:28px 0;border-top:1px solid #ffffff24}
-.time{font:2rem Georgia,serif;color:#b4b37c}
+.time{font:2rem UKIJTor,Arial,sans-serif;color:#b4b37c}
 .row h3{font-size:1.8rem;margin:0 0 8px;color:#fff}
 .row p{margin:0;color:#d7c8bd;line-height:1.7}
 
@@ -146,11 +147,11 @@ button,input,select,textarea{font:inherit}
 .route-card h3{font-size:2rem;margin:0 0 8px}
 .route-card p{color:#d8ccc4;line-height:1.7}
 .contact-strip{margin-top:36px;padding:clamp(22px,4vw,40px);border-radius:20px;background:var(--cream);border:1px solid rgba(71,16,30,.14);color:var(--brown);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:26px;align-items:center}
-.contact-strip .eyebrow{display:block;color:var(--burg);margin:0 0 10px;font-family:Arial,sans-serif;font-size:.7rem;letter-spacing:.22em;font-weight:700}
-.contact-strip h3{margin:0;color:var(--burg-deep);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:400;line-height:1.15}
+.contact-strip .eyebrow{display:block;color:var(--burg);margin:0 0 10px;font-family:UKIJTor,Arial,sans-serif;font-size:.7rem;letter-spacing:.22em;font-weight:700}
+.contact-strip h3{margin:0;color:var(--burg-deep);font-family:UKIJTor,Arial,sans-serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:400;line-height:1.15}
 .contact-strip p{margin:12px 0 0;color:#766a61;font-size:1rem;line-height:1.7}
 .contact-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
-.contact-strip .contact-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin:0;padding:13px 16px;border-radius:999px;background:var(--burg);color:#fff;border:1px solid var(--burg);font-family:Arial,sans-serif;font-size:.88rem;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:background .2s ease,border-color .2s ease}
+.contact-strip .contact-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin:0;padding:13px 16px;border-radius:999px;background:var(--burg);color:#fff;border:1px solid var(--burg);font-family:UKIJTor,Arial,sans-serif;font-size:.88rem;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:background .2s ease,border-color .2s ease}
 .contact-strip .contact-btn:hover{background:var(--burg-deep);border-color:var(--burg-deep)}
 .contact-strip .contact-btn:focus-visible{outline:2px solid var(--burg);outline-offset:4px}
 @media(max-width:800px){.contact-strip{text-align:center;gap:20px}.contact-actions{max-width:360px;margin:0 auto}}
@@ -159,7 +160,7 @@ button,input,select,textarea{font:inherit}
 .faq-wrap{background:#fffdfa}
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:18px 46px}
 .faq details{border-top:1px solid rgba(59,42,36,.18);padding:20px 0}
-.faq summary{font:1.45rem Georgia,serif;cursor:pointer;color:var(--burg-deep)}
+.faq summary{font:1.45rem UKIJTor,Arial,sans-serif;cursor:pointer;color:var(--burg-deep)}
 .faq p{color:#766a61;line-height:1.7}
 
 .rsvp{background:var(--burg);color:#fff;position:relative;overflow:hidden}
@@ -172,7 +173,7 @@ button,input,select,textarea{font:inherit}
 .note{font-size:.84rem;color:#eaded4b0;line-height:1.7}
 
 footer{text-align:center;padding:72px 20px;background:#1d1513;color:#cdbdad}
-footer strong{display:block;font:2.7rem Georgia,serif;margin-bottom:8px;color:#fff}
+footer strong{display:block;font:2.7rem UKIJTor,Arial,sans-serif;margin-bottom:8px;color:#fff}
 footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem;text-transform:uppercase}
 
 @media(max-width:800px){
@@ -250,9 +251,9 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 
 
 /* Typography trial: exact supplied script lettering; local UKIJ where installed */
-body{font-family:UKIJLocal,Arial,sans-serif}
+body{font-family:UKIJTor,Arial,sans-serif}
 .hero h1{width:min(100%,660px);margin:26px auto 8px;line-height:1}
-.hero h1 .script-names{filter:brightness(0) invert(1)}
+.hero h1 .script-names{color:inherit}
 .hero{background:var(--burg)}
 @media(max-width:560px){.hero h1{width:min(100%,440px);margin:20px auto 7px}}
 
@@ -274,17 +275,26 @@ body{font-family:UKIJLocal,Arial,sans-serif}
 .hero h1{margin-bottom:20px}
 .route-card h3{margin-bottom:16px}
 .route-card p{margin:0 0 20px}
+
+/* Unified typography — all visible invitation text, including live names. */
+body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:UKIJTor,Arial,sans-serif}
+.envelope-title .script-names{font-size:clamp(2rem,7.5vw,3.8rem);font-weight:400;line-height:1.15;letter-spacing:0}
+.envelope-card .script-names{font-size:clamp(1.4rem,5vw,2.7rem);font-weight:400;line-height:1.15;letter-spacing:0}
+.envelope-seal{font-style:normal}
+.hero h1{width:min(100%,1000px);font-size:clamp(3rem,9vw,8rem);line-height:1.12;letter-spacing:-.02em}
+.hero h1 .script-names{width:100%;height:auto}
+@media(max-width:560px){.hero h1{width:100%;font-size:clamp(2.4rem,10vw,4rem);line-height:1.15}}
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-flat-design">
+<body class="locked" data-site-revision="20261202-ukij-all">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
     <span class="envelope-date">24 ИЮЛЯ 2027</span>
-    <span class="envelope-title"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"></span>
+    <span class="envelope-title"><span class="script-names">Олег &amp; Дарья</span></span>
     <span class="envelope-box" aria-hidden="true">
       <span class="envelope-back"></span>
-      <span class="envelope-card"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"><small>24 ИЮЛЯ 2027</small></span>
+      <span class="envelope-card"><span class="script-names">Олег &amp; Дарья</span><small>24 ИЮЛЯ 2027</small></span>
       <span class="envelope-pocket"></span>
       <span class="envelope-flap"></span>
       <span class="envelope-seal">О&amp;Д</span>
@@ -306,7 +316,7 @@ body{font-family:UKIJLocal,Arial,sans-serif}
   </nav>
   <div class="hero-inner">
     <p class="eyebrow">мы женимся</p>
-    <h1 id="names"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"></h1>
+    <h1 id="names"><span class="script-names">Олег &amp; Дарья</span></h1>
 
     <p class="hero-date" id="date">24 июля 2027</p>
     <div class="countdown" aria-label="Обратный отсчёт до свадьбы">
