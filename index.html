@@ -284,20 +284,67 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
 .hero h1{width:min(100%,1000px);font-size:clamp(3rem,9vw,8rem);line-height:1.12;letter-spacing:-.02em}
 .hero h1 .script-names{width:100%;height:auto}
 @media(max-width:560px){.hero h1{width:100%;font-size:clamp(2.4rem,10vw,4rem);line-height:1.15}}
+
+/* Diploma Script RUS: rendered, fixed-title artwork from the supplied original.
+   All body and interactive text remains UKIJ Tor. No font file is published. */
+@font-face{font-family:DiplomaLocal;src:local("Diploma Script RUS"),local("DiplomaScriptRUS");font-style:normal;font-weight:400;font-display:swap}
+h1,h2,h3,h4,h5,h6,summary,.envelope-seal{font-family:DiplomaLocal,UKIJTor,Arial,sans-serif;font-weight:400}
+.diploma-label{position:relative;display:inline-block;max-width:100%;vertical-align:middle}
+.diploma-art{display:none}
+.diploma-ready .diploma-readable{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.diploma-ready .diploma-art{display:flex;flex-direction:column;align-items:flex-start;gap:.10em;width:100%;max-width:100%}
+.diploma-ready .diploma-label{width:100%}
+.diploma-line{display:block;flex:none;width:min(100%,var(--dw));aspect-ratio:var(--da);background-color:currentColor;-webkit-mask-image:url("assets/diploma-headings.webp");mask-image:url("assets/diploma-headings.webp");-webkit-mask-size:var(--ds);mask-size:var(--ds);-webkit-mask-position:var(--dp);mask-position:var(--dp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.center .diploma-art,.intro .diploma-art,.envelope-seal .diploma-art{align-items:center}
+.envelope-seal .diploma-label{width:78%}
+.faq summary .diploma-label{width:calc(100% - 1.3em)}
+.faq summary{line-height:1.28}
+.script-names{display:block;width:100%;height:auto}
+.hero h1{width:min(100%,660px);margin:26px auto 20px}
+.hero h1 .script-names,.closing-names .script-names{filter:brightness(0) invert(1)}
+.closing-names{width:min(100%,320px);margin:0 auto 15px}
+.couple-names{max-width:200px;margin-bottom:15px}
+@media(max-width:800px){.couple-copy .diploma-art{align-items:center}.couple-names{margin-inline:auto}}
+@media(max-width:560px){.hero h1{width:min(100%,440px);margin:20px auto}}
+.diploma-seal{--dw:2.02778em;--da:73/27;--ds:610.9589041% 4262.9629630%;--dp:0% 0.0000000%}
+.diploma-intro1{--dw:8.25926em;--da:446/59;--ds:100.0000000% 1950.8474576%;--dp:0% 2.6556777%}
+.diploma-intro2{--dw:7.75926em;--da:419/57;--ds:106.4439141% 2019.2982456%;--dp:0% 8.2266910%}
+.diploma-program{--dw:5.05556em;--da:273/59;--ds:163.3699634% 1950.8474576%;--dp:0% 13.6446886%}
+.diploma-arrival{--dw:3.67647em;--da:125/36;--ds:356.8000000% 3197.2222222%;--dp:0% 18.8340807%}
+.diploma-ceremony{--dw:7.23529em;--da:246/36;--ds:181.3008130% 3197.2222222%;--dp:0% 22.2421525%}
+.diploma-dinner{--dw:5.02941em;--da:171/36;--ds:260.8187135% 3197.2222222%;--dp:0% 25.6502242%}
+.diploma-dance{--dw:4.58824em;--da:156/38;--ds:285.8974359% 3028.9473684%;--dp:0% 29.1105121%}
+.diploma-dress{--dw:5.50000em;--da:297/55;--ds:150.1683502% 2092.7272727%;--dp:0% 33.2116788%}
+.diploma-venue1{--dw:6.74074em;--da:364/56;--ds:122.5274725% 2055.3571429%;--dp:0% 38.4474886%}
+.diploma-venue2{--dw:4.92593em;--da:266/39;--ds:167.6691729% 2951.2820513%;--dp:0% 43.0755396%}
+.diploma-venue3{--dw:7.52941em;--da:256/38;--ds:174.2187500% 3028.9473684%;--dp:0% 46.7205750%}
+.diploma-route{--dw:7.48148em;--da:404/57;--ds:110.3960396% 2019.2982456%;--dp:0% 51.1882998%}
+.diploma-samara{--dw:3.70588em;--da:126/36;--ds:353.9682540% 3197.2222222%;--dp:0% 55.5156951%}
+.diploma-togliatti{--dw:4.70588em;--da:160/38;--ds:278.7500000% 3028.9473684%;--dp:0% 59.0296496%}
+.diploma-faq{--dw:6.85185em;--da:370/59;--ds:120.5405405% 1950.8474576%;--dp:0% 63.8278388%}
+.diploma-coord{--dw:4.02500em;--da:161/43;--ds:277.0186335% 2676.7441860%;--dp:0% 68.4115523%}
+.diploma-rsvp{--dw:5.20370em;--da:281/59;--ds:158.7188612% 1950.8474576%;--dp:0% 73.5347985%}
+.diploma-end1{--dw:6.29630em;--da:340/57;--ds:131.1764706% 2019.2982456%;--dp:0% 78.9762340%}
+.diploma-end2{--dw:6.29630em;--da:340/57;--ds:131.1764706% 2019.2982456%;--dp:0% 84.3692870%}
+.diploma-gift{--dw:5.10000em;--da:153/32;--ds:291.5032680% 3596.8750000%;--dp:0% 87.7569258%}
+.diploma-kids{--dw:6.83333em;--da:205/32;--ds:217.5609756% 3596.8750000%;--dp:0% 90.7953530%}
+.diploma-clothes{--dw:6.80000em;--da:204/32;--ds:218.6274510% 3596.8750000%;--dp:0% 93.8337802%}
+.diploma-phone1{--dw:6.40000em;--da:192/32;--ds:232.2916667% 3596.8750000%;--dp:0% 96.8722073%}
+.diploma-phone2{--dw:2.96667em;--da:89/33;--ds:501.1235955% 3487.8787879%;--dp:0% 100.0000000%}
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-ukij-all">
+<body class="locked" data-site-revision="20261202-diploma-ukij">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
     <span class="envelope-date">24 ИЮЛЯ 2027</span>
-    <span class="envelope-title"><span class="script-names">Олег &amp; Дарья</span></span>
+    <span class="envelope-title"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"></span>
     <span class="envelope-box" aria-hidden="true">
       <span class="envelope-back"></span>
-      <span class="envelope-card"><span class="script-names">Олег &amp; Дарья</span><small>24 ИЮЛЯ 2027</small></span>
+      <span class="envelope-card"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"><small>24 ИЮЛЯ 2027</small></span>
       <span class="envelope-pocket"></span>
       <span class="envelope-flap"></span>
-      <span class="envelope-seal">О&amp;Д</span>
+      <span class="envelope-seal"><span class="diploma-label"><span class="diploma-readable">О&amp;Д</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-seal"></span></span></span></span>
     </span>
     <span class="envelope-caption">Откройте приглашение</span>
   </button>
@@ -316,7 +363,7 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
   </nav>
   <div class="hero-inner">
     <p class="eyebrow">мы женимся</p>
-    <h1 id="names"><span class="script-names">Олег &amp; Дарья</span></h1>
+    <h1 id="names"><img class="script-names" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAACqAQMAAAAgILrYAAAABlBMVEV0GjF0GjHlGNySAAAAAnRSTlMA/1uRIrUAAAtWSURBVHja7Zu9jyRHGcZ/Vd3MtOzRTQdGHlmrmxbOEFgTgNjg5G1E4tABCZaDIXO44QUnb9kQEPpPmAyHFzggowBLOLyAwAIhlSULHQnuky5oTn1dBFXVH7Mz023vts5I7mBvdq673no/nuf9qF747voWXUurJ10/sraYVMCF5ez0HWc3Wl9YM3SLvfbN2pZfwwODNvyL2vtmbu3gtmT4sPnvkID4zf1vSuDuSAFCPx4S8P39L+bwRPxcjRMg2Q0JuObjc56n/PlynICFVVyc3sz5flhoPgX7u5FBWhEN4MAItefiGuDOOAG2YK3un4xjHe3HaAEQqXEo0Dw4jaRI7QmwVnlLjbjmVgnD7KQAor091d50I2E2V3sr7F2zPfnzgOLNGAHrirsgTpnzDos9Fxj39WpMmG4r3hnYw360ZOwAUfB0ZBAZQJ+EQX+rzgXzYiBOnQaCQgz7qidA8Axg9YhyhACJmeUDy5+T931eAmxzno+KUqfo9sQ9RT8efYKtB0LDa5BYXhqC4p4RUzQQ1UN7dwLSeiDYACN7IZBZBcQV2HxYQFYNwkUS90yR1wBJOU6DvBTboTv1vPerqgDSAk5nEidAFXKIsuJ+vAsXRJkZpYFgT/8DV6LO+s89Asj1ADydAImZD8fyeV8hDaBcQA0XdcoR2QlHrPsbdVWOsIN0Kt121GKQraKegNQCyMFiyglI7DAMsr6XshogrgczjvQ4G8wadd9LeQWQ0P4cKFsGYZD3WVmVAGk1zkRZ5TP3KWV/2YdBAZCNrH2vCp+NT0R0afarEOCiuJYnDptoROfR51Lp9pKPbFmsmQ1qYNVeAgFwegxqIDCz4cpMXW9GxIjNOxPpxaAG/cySdA01KEC2sXH8vn5Apl6eGqmBGgTyfu1QOYoZZ6J4TPnXjxcHgMSO9EFznzqRb/q4LsbxtBOQ1J4p5Il8M8Lzp7vMgSvts4gyvlYYJSANVHTCpNl+CQCEUq8cUzoyEBX92kcwYulONiyjUG8eBfJXuo9rTzHDHYgEsiDguM+k4eszRaT3rZIc7SVi/eRQaJyuiu5t/K0HSXdeAstgmOSjA/EZqKgALvT1yP3jW81evPEXtI3veQxcBvMuD8EubgNA6OwMMMyFCo1t9MwYL6Cv6dkWEPolEL8O+NqfqVR7yL/z5G0JrHg1yZEupuOS1AlQoX90lPdaCsyeP4dZU9bea9PLQXRvHj0WQMxrVRYoZFWI5CCSf58Aq6fAXAUr3M9g7sS0VXtqm4pEa1AI+BiInWRXGEsAveowpku+2wK4I5r2BliJ149RkUCRAVLsWgbMc7nPRTmAzAHUDnilE5aKX/Gl6pF3Sx+z0AhK1Zruysns4sW4mUQMEQp4GMTHBniP59sD1R1Ck1SQg+TlHp3EQQO16QTFDCC2WIQJLkg0iB181OfWhoo2ZTMOiIOPZX2drnUDhqQmpu16UuW0/6zP2Y1Z8gIUxM6oPkor8j0Boo3VTcUMVFKF5sDRz98OlI8+PQgU1JtWM98fSpA2IE0BbASQl0DUREROTg1uetDWN8YDWqApgcRlxjwEgiqbqqJbYbiukAWzxsrvH6prZMOsEviB9f4G1U3Y8hoHG1frsSJtArHa+zfrtGkkxChiIK07VUNmBEVfgIsZLR1PPuQs8Gyz8WYB1flZk1iPjAjSQnjT6UaD2n+eNVCJUcJw3sTJwdQYqqIFaQ1v1aGvCpU3EtP2yZ3Zn8Oi1Fy2bgxGzHvjkMYalWt2ciBr7lYxGmTn8YVTI65ILS8rYcThsq7XB8KKvPTm6rL41XUnr5p9ZTVvILVs3Biu3YGkkLsFS9e45aYpKBPUAbquSICKT4hVHJywn3stAStOvaKraVovFYja0XkXB5tGjZyo6JRhh2vQEFFbgUFQIDCgyCi2J0rHDSmo8mxHcqB61teZQnhLGh8+GvtlClTOSRKoZKdX3pKV8OSfijdIa7f7TB/sf8z12hABeXwXFtLTueyO18N4T3D3S6jIOllFwa5nrKZ/8q7SxCgkSlkSUkpUCZuOAKnYIjQ5EjI4Bx/b+eGOQXngJNb9Fiz6rENcm74PUqSCAj4ALsnLHgR0zzhhuVkvkmPrZmGvg6SArexiWEIEym1OGFRwjDoQTKEPdEyBDd9IkJBTxJi+D2ZuH4Gr0FC4Kk0danBD97GCyi2eVZDUTmml3GK6I2BB7BVOLCCVOFrcFh2cbXrNSeqYR/jRrVSy28QksGiiI3I99MG+UHQIagul231eAlWCiUsJZCjirolKKFkBKq2923R7KJJ3Wa9s2jQXdm5xVUDmeCTm/VQ32a6LYUeuFVC70DvcaChESCIu7CjcbXmZQkKCXWoLM2SbB7dksOnkkcS21aHptWoVSB9acxdjyt+kCmpFsYArjbN4C2Tygi3Uro9fdVqGa21mTmxDqQUGgQlLZVWW8q7lw8saso6A4M62VEnrY7OgOiPxur3SoDBGIzCUj7IvLkEUFZROQO1zpTJCNya7bJiiHzIANm3mgQ8RaDcwcASVFwny49rVhRs/DFEe8loqMscPwpB1k2Ufxm+FeaAwDTGlgQP+lf9DVcSqhC2y8eMC4VO+27aGsj/uLFpAm1DRzHLo8BygzL/VOyl8LysQ3WnLClC1W8eEkrY5qCyBvA3Yx8LDYN7ql1nHAfoZn1GyAKRGgnVbfoi0JJCbtnwJnleBLlWbDZx3fugG2FntFvEMmGcFKwyx6ozTTC8qmQGmBXK1l2BDlP6hPwzOKoFyI/NNDtY98iE7kBrcUZEOAFC6U7DEPXkkLqtEjzwLVAHIfmRu2KKZdfYUK2iOinQAwJ3gohpQnWmJ72kWufs/VSL5D6gCCxVo4YCMBP7Eo847B6qtYVQ4ws6xsh+rudv6j1v7xjz2uSQpHUcpVkED4945KNuo9KdS7bHKB6DbI3OhNID4xLtcFyRoJJqatAA197uUgFGFX0roMPaS7tNlx4eiI0+6QfDskQuAWLn4cJDNDPASFrZOQJGDeLsTlTqcSglXi6oMdI5q5S2cj3/mmWQOvOvxVrmjqVUYGAFzDXMFopg5l10441chaq4MrE3UORZ105vIdR0l50vNV3XMuoISC2sMbzIPlV0Gryog8QJMzhmgun11kUbMVEPtOcC9jzxVnpcIU0P2NMzbPti1MEeUcB+gOgcewFpjoH0P4qKAqJy1Q51lCTCvwuNmrufrasaVgftRCcu/wpvc8xrY3yLeA/iFx2WRRQbQ4VjFJFDPZvy9UeczQJSfOu6Oo13Fq1lVCbWDOC7h6U/hC37SWJS1AlgqNxqaF2uAu5EJY0ng6vNlqGIuajqvPfBgiTD3L4ooqoF7a+0Yc/kb055ndEa490C4Z5fhUGJZAWtrm9uttbZ95qICa64KYQtg3d7WljzdWdaiDZKwxLyG7rs1F9baziNLAxdY49qyKCgmRgyem7POgeOR9lzqmw7H1YiXZG4g4Dk5LQhuNsY/cpJnYOC8dm5vIliv4Eenbxlz3HL8WtYMvZqyrG6iwVNh7u4GjkiqGznB2qHnL8obOT/l04E78nLU8dWx68nwsWXBtNext2HlLa0vpgHggcHCVFdkJ9YgnlpAUk8sIJ3ayUfPTW9LwNFjzdsSkL8oIN+WBuKF4ez2nDyxgHhqDY4C+bYEHM/ItyTg+KtS8v8dZ7ekwQvE2S1pEE8tIKknFnCiMJUTw+CWBLxAGNxSurET0fWimR5NnA/iemIBq2piAdnjiQXkZqLoCWNUq6YVcPKPEG5komo4iG4mwDdmq6dTCfCvWWTFxIWX3k1GQnrQxzfUYAewmFDA5wCbp5NZyE2GJ4MZbjgd1dOtjzDhBfuprgdEU1oI1vZr/PntN0v3Nd9d3/brf84EtzkLMI0TAAAAAElFTkSuQmCC" width="768" height="170" alt="Олег и Дарья"></h1>
 
     <p class="hero-date" id="date">24 июля 2027</p>
     <div class="countdown" aria-label="Обратный отсчёт до свадьбы">
@@ -333,7 +380,7 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
 <main>
   <section class="section center intro">
     <p class="eyebrow" style="color:var(--burg)">дорогие родные и друзья</p>
-    <h2>Приглашаем вас прожить этот день вместе с нами</h2>
+    <h2><span class="diploma-label"><span class="diploma-readable">Приглашаем вас прожить этот день вместе с нами</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-intro1"></span><span class="diploma-line diploma-intro2"></span></span></span></h2>
     <p>В этот особенный день нам хочется собрать рядом самых близких людей. Приглашаем вас стать частью нашей истории, разделить нашу радость и вместе создать тёплые воспоминания.</p>
   </section>
 
@@ -341,21 +388,21 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
   <section class="section dark" id="program">
     <div class="section-head">
       <p class="eyebrow">24.07.2027</p>
-      <h2>Программа дня</h2>
+      <h2><span class="diploma-label"><span class="diploma-readable">Программа дня</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-program"></span></span></span></h2>
       <p>С нетерпением ждём встречи с вами!</p>
     </div>
     <div class="timeline">
-      <div class="row"><div class="time">15:00</div><div><h3>Сбор гостей</h3><p>Welcome-бар, музыка, первые фотографии и лёгкие закуски.</p></div></div>
-      <div class="row"><div class="time">16:00</div><div><h3>Выездная регистрация</h3><p>Церемония на природе рядом с основной площадкой.</p></div></div>
-      <div class="row"><div class="time">17:00</div><div><h3>Свадебный ужин</h3><p>Ужин, поздравления и вечерняя программа.</p></div></div>
-      <div class="row"><div class="time">18:30</div><div><h3>Первый танец</h3><p>Наш первый танец и продолжение праздничного вечера.</p></div></div>
+      <div class="row"><div class="time">15:00</div><div><h3><span class="diploma-label"><span class="diploma-readable">Сбор гостей</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-arrival"></span></span></span></h3><p>Welcome-бар, музыка, первые фотографии и лёгкие закуски.</p></div></div>
+      <div class="row"><div class="time">16:00</div><div><h3><span class="diploma-label"><span class="diploma-readable">Выездная регистрация</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-ceremony"></span></span></span></h3><p>Церемония на природе рядом с основной площадкой.</p></div></div>
+      <div class="row"><div class="time">17:00</div><div><h3><span class="diploma-label"><span class="diploma-readable">Свадебный ужин</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-dinner"></span></span></span></h3><p>Ужин, поздравления и вечерняя программа.</p></div></div>
+      <div class="row"><div class="time">18:30</div><div><h3><span class="diploma-label"><span class="diploma-readable">Первый танец</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-dance"></span></span></span></h3><p>Наш первый танец и продолжение праздничного вечера.</p></div></div>
     </div>
   </section>
 
   <section class="section dress" id="dress">
     <div>
       <p class="eyebrow" style="color:var(--burg)">dress code</p>
-      <h2>Дресс-код гостей</h2>
+      <h2><span class="diploma-label"><span class="diploma-readable">Дресс-код гостей</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-dress"></span></span></span></h2>
       <p>Будем рады, если для своих образов вы выберете оттенки из этой палитры.</p>
     </div>
     <div class="palette" aria-label="Палитра дресс-кода">
@@ -375,8 +422,8 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
     <div class="venue-visual" aria-label="Загородный комплекс «Новая волна», домик «Бригантина»"></div>
     <div class="venue-info">
       <p class="eyebrow" style="color:var(--burg)">место встречи</p>
-      <h2>Загородный комплекс «Новая волна»</h2>
-      <h3 class="venue-subtitle">Домик «Бригантина»</h3>
+      <h2><span class="diploma-label"><span class="diploma-readable">Загородный комплекс «Новая волна»</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-venue1"></span><span class="diploma-line diploma-venue2"></span></span></span></h2>
+      <h3 class="venue-subtitle"><span class="diploma-label"><span class="diploma-readable">Домик «Бригантина»</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-venue3"></span></span></span></h3>
       <p>Именно здесь, в окружении природы, состоится наша свадебная церемония и праздничный ужин.</p>
       <p>Координаты площадки: <strong>53.467739, 49.390422</strong>. Сохраните точку заранее — так в день свадьбы будет проще построить маршрут.</p>
       <p>
@@ -394,18 +441,18 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
   <section class="section route-section" id="route">
     <div class="section-head">
       <p class="eyebrow" style="color:#b4b37c">как добраться</p>
-      <h2>Маршрут до площадки</h2>
+      <h2><span class="diploma-label"><span class="diploma-readable">Маршрут до площадки</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-route"></span></span></span></h2>
       <p>Выберите город отправления, чтобы построить автомобильный маршрут до места свадьбы.</p>
     </div>
     <div class="route-grid">
       <article class="route-card">
-        <h3>Из Самары</h3>
+        <h3><span class="diploma-label"><span class="diploma-readable">Из Самары</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-samara"></span></span></span></h3>
 
         <p>Откройте карту — сервис построит актуальный автомобильный маршрут с учётом выбранной точки старта в Самаре.</p>
         <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&origin=Samara%2C+Russia&destination=53.467739%2C49.390422&travelmode=driving" target="_blank" rel="noopener">Построить маршрут</a>
       </article>
       <article class="route-card">
-        <h3>Из Тольятти</h3>
+        <h3><span class="diploma-label"><span class="diploma-readable">Из Тольятти</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-togliatti"></span></span></span></h3>
 
         <p>Для гостей из Тольятти маршрут сразу строится до точки проведения свадьбы.</p>
         <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&origin=Tolyatti%2C+Russia&destination=53.467739%2C49.390422&travelmode=driving" target="_blank" rel="noopener">Построить маршрут</a>
@@ -419,18 +466,18 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
   <section class="section faq-wrap">
     <div class="section-head">
       <p class="eyebrow" style="color:var(--burg)">важно знать</p>
-      <h2>Подсказки для гостей</h2>
+      <h2><span class="diploma-label"><span class="diploma-readable">Подсказки для гостей</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-faq"></span></span></span></h2>
     </div>
     <div class="faq">
-      <details open><summary>Что подарить?</summary><p>Будем рады любому подарку, выбранному от души. Единственная просьба — не дарите цветы. Если вы хотите порадовать нас особенно, предпочтение отдаём денежным подаркам в конвертах или драгоценным металлам.</p></details>
-      <details><summary>Можно ли с детьми?</summary><p><strong>Свадьба 18+.</strong> Мы планируем взрослый формат праздника, поэтому просим оставить детей дома и провести этот вечер вместе с нами.</p></details>
-      <details><summary>Что надеть вечером?</summary><p>Площадка находится на природе, поэтому пригодится лёгкая верхняя одежда и удобная обувь для газона.</p></details>
-      <details><summary>Кому звонить в день свадьбы?</summary><p>По всем организационным вопросам в день свадьбы можно обратиться к нашему координатору — Аде Богуш.</p></details>
+      <details open><summary><span class="diploma-label"><span class="diploma-readable">Что подарить?</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-gift"></span></span></span></summary><p>Будем рады любому подарку, выбранному от души. Единственная просьба — не дарите цветы. Если вы хотите порадовать нас особенно, предпочтение отдаём денежным подаркам в конвертах или драгоценным металлам.</p></details>
+      <details><summary><span class="diploma-label"><span class="diploma-readable">Можно ли с детьми?</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-kids"></span></span></span></summary><p><strong>Свадьба 18+.</strong> Мы планируем взрослый формат праздника, поэтому просим оставить детей дома и провести этот вечер вместе с нами.</p></details>
+      <details><summary><span class="diploma-label"><span class="diploma-readable">Что надеть вечером?</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-clothes"></span></span></span></summary><p>Площадка находится на природе, поэтому пригодится лёгкая верхняя одежда и удобная обувь для газона.</p></details>
+      <details><summary><span class="diploma-label"><span class="diploma-readable">Кому звонить в день свадьбы?</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-phone1"></span><span class="diploma-line diploma-phone2"></span></span></span></summary><p>По всем организационным вопросам в день свадьбы можно обратиться к нашему координатору — Аде Богуш.</p></details>
     </div>
     <div class="contact-strip">
       <div>
         <span class="eyebrow">Координатор свадьбы</span>
-        <h3>Ада Богуш</h3>
+        <h3><span class="diploma-label"><span class="diploma-readable">Ада Богуш</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-coord"></span></span></span></h3>
         <p>По вопросам маршрута, приезда и организации в день свадьбы.</p>
       </div>
       <div class="contact-actions">
@@ -444,7 +491,7 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
     <div class="rsvp-grid">
       <div>
         <p class="eyebrow">rsvp</p>
-        <h2 style="font-size:clamp(2.8rem,7vw,5.2rem);line-height:.95;margin:.25em 0">Будете с нами?</h2>
+        <h2 style="font-size:clamp(2.8rem,7vw,5.2rem);line-height:.95;margin:.25em 0"><span class="diploma-label"><span class="diploma-readable">Будете с нами?</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-rsvp"></span></span></span></h2>
         <p class="note">Пожалуйста, сообщите, сможете ли вы присутствовать, чтобы мы могли подготовить праздник с заботой о каждом госте.</p>
         <p class="rsvp-deadline">Ждём ваш ответ до <strong><time datetime="2027-06-01">01.06.2027</time></strong>.</p>
       </div>
@@ -472,8 +519,8 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
       </figure>
     </div>
     <div class="couple-copy">
-      <p class="eyebrow" style="color:var(--burg)">Олег & Дарья</p>
-      <h2>До встречи в самый важный для нас день</h2>
+      <p class="eyebrow couple-names" style="color:var(--burg)"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"></p>
+      <h2><span class="diploma-label"><span class="diploma-readable">До встречи в самый важный для нас день</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-end1"></span><span class="diploma-line diploma-end2"></span></span></span></h2>
       <p>24 июля 2027 года мы хотим собрать рядом людей, которые для нас важны. Будем счастливы разделить этот день с вами.</p>
     </div>
   </section>
@@ -481,7 +528,7 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,summary,.serif{font-family:U
 </main>
 
 <footer>
-  <strong>Олег & Дарья</strong>
+  <strong class="closing-names"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"></strong>
   <span>До встречи на нашей свадьбе</span>
   <span class="date">24 июля 2027</span>
 </footer>
@@ -607,6 +654,9 @@ if(location.hash==="#rsvp"){
   document.body.classList.remove("locked");
   requestAnimationFrame(()=>document.getElementById("rsvp").scrollIntoView());
 }
+</script>
+<script>
+(()=>{if(!window.CSS||!CSS.supports("mask-image","url('x')")&&!CSS.supports("-webkit-mask-image","url('x')"))return;const img=new Image();img.onload=()=>document.documentElement.classList.add("diploma-ready");img.src="assets/diploma-headings.webp";})();
 </script>
 </body>
 </html>
