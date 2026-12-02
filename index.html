@@ -171,7 +171,7 @@ button,input,select,textarea{font:inherit}
   background:#48503a center/cover no-repeat;
 }
 .venue-visual:before{
-  content:"место нашей свадьбы";position:absolute;left:24px;top:24px;
+  content:"Бригантина";position:absolute;left:24px;top:24px;
   padding:10px 14px;border-radius:999px;background:rgba(71,16,30,.84);
   color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
   backdrop-filter:blur(5px);
@@ -312,9 +312,21 @@ body{font-family:UKIJLocal,Arial,sans-serif}
 .hero h1 .script-names{filter:brightness(0) invert(1)}
 .hero{background:linear-gradient(140deg,#47101e 0%,#741a31 62%,#5c162a 100%)}
 @media(max-width:560px){.hero h1{width:min(100%,440px);margin:20px auto 7px}}
+
+/* Bride's review: clean header, centered 3+2 palette, named venue */
+.nav{justify-content:flex-end}
+.palette{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.palette-row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2.6vw,28px);width:100%}
+.palette-row .swatch{width:100px;min-width:0;flex:0 1 100px;text-align:center}
+.palette-row .swatch span{margin-inline:auto;max-width:100%}
+.palette-row .swatch small{line-height:1.35}
+.venue-info h2{font-size:clamp(2.2rem,4.2vw,4.2rem);line-height:1.12}
+.venue-subtitle{color:var(--burg);font-size:clamp(1.35rem,2.5vw,1.85rem);margin:18px 0 12px;line-height:1.3}
+@media(max-width:800px){.nav{display:none}.palette-row{gap:14px}.palette-row .swatch{width:90px;flex-basis:90px}}
+@media(max-width:360px){.palette-row{gap:8px}.palette-row .swatch{flex-basis:78px}.palette-row .swatch span{width:60px;height:60px}}
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-envelope-white-burgundy-trial">
+<body class="locked" data-site-revision="20261202-bride-review">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -334,7 +346,6 @@ body{font-family:UKIJLocal,Arial,sans-serif}
 
 <header class="hero" id="top">
   <nav class="nav">
-    <a class="brand" href="#top">Олег & Дарья</a>
     <div class="links">
       <a href="#program">Программа</a>
       <a href="#dress">Дресс-код</a>
@@ -366,18 +377,6 @@ body{font-family:UKIJLocal,Arial,sans-serif}
     <p>В этот особенный день нам хочется собрать рядом самых близких людей. Приглашаем вас стать частью нашей истории, разделить нашу радость и вместе создать тёплые воспоминания.</p>
   </section>
 
-  <section class="section couple-story" id="about">
-    <div class="couple-photo-wrap">
-      <figure class="couple-photo-frame">
-        <img class="couple-main" id="coupleStudio" alt="Олег и Дарья" width="1000" height="1500" decoding="async">
-      </figure>
-    </div>
-    <div class="couple-copy">
-      <p class="eyebrow" style="color:var(--burg)">Олег & Дарья</p>
-      <h2>До встречи в самый важный для нас день</h2>
-      <p>24 июля 2027 года мы хотим собрать рядом людей, которые для нас важны. Будем счастливы разделить этот день с вами.</p>
-    </div>
-  </section>
 
   <section class="section dark" id="program">
     <div class="section-head">
@@ -399,20 +398,26 @@ body{font-family:UKIJLocal,Arial,sans-serif}
       <h2>Дресс-код гостей</h2>
       <p>Будем рады, если для своих образов вы выберете оттенки из этой палитры.</p>
     </div>
-    <div class="palette">
-      <div class="swatch"><span style="--c:#741a31"></span><small>Бордо</small></div>
-      <div class="swatch"><span style="--c:#8f9467"></span><small>Олива</small></div>
-      <div class="swatch"><span style="--c:#3b2a24"></span><small>Шоколад</small></div>
-      <div class="swatch"><span style="--c:#d3c1ad"></span><small>Тёплый беж</small></div>
-      <div class="swatch"><span style="--c:#171717"></span><small>Чёрный</small></div>
+    <div class="palette" aria-label="Палитра дресс-кода">
+      <div class="palette-row">
+        <div class="swatch"><span style="--c:#741a31"></span><small>Бордо</small></div>
+        <div class="swatch"><span style="--c:#8f9467"></span><small>Олива</small></div>
+        <div class="swatch"><span style="--c:#3b2a24"></span><small>Шоколад</small></div>
+      </div>
+      <div class="palette-row">
+        <div class="swatch"><span style="--c:#d3c1ad"></span><small>Тёплый беж</small></div>
+        <div class="swatch"><span style="--c:#171717"></span><small>Чёрный</small></div>
+      </div>
     </div>
   </section>
 
   <section class="venue" id="place">
-    <div class="venue-visual" aria-label="Место проведения свадьбы"></div>
+    <div class="venue-visual" aria-label="Загородный комплекс «Новая волна», домик «Бригантина»"></div>
     <div class="venue-info">
       <p class="eyebrow" style="color:var(--burg)">место встречи</p>
-      <h2>Место нашей свадьбы</h2>
+      <h2>Загородный комплекс «Новая волна»</h2>
+      <h3 class="venue-subtitle">Домик «Бригантина»</h3>
+      <p>Именно здесь, в окружении природы, состоится наша свадебная церемония и праздничный ужин.</p>
       <p>Координаты площадки: <strong>53.467739, 49.390422</strong>. Сохраните точку заранее — так в день свадьбы будет проще построить маршрут.</p>
       <p>
   <a class="btn map-btn" href="https://yandex.ru/maps/?pt=49.390422,53.467739&z=16&l=map" target="_blank" rel="noopener">Яндекс Карты</a>
@@ -485,7 +490,7 @@ body{font-family:UKIJLocal,Arial,sans-serif}
         <p class="eyebrow">rsvp</p>
         <h2 style="font-size:clamp(2.8rem,7vw,5.2rem);line-height:.95;margin:.25em 0">Будете с нами?</h2>
         <p class="note">Пожалуйста, сообщите, сможете ли вы присутствовать, чтобы мы могли подготовить праздник с заботой о каждом госте.</p>
-        <p class="rsvp-deadline">Ждём ваш ответ до <strong><time datetime="2027-06-24">24 июня 2027 года</time></strong>.</p>
+        <p class="rsvp-deadline">Ждём ваш ответ до <strong><time datetime="2027-06-01">01.06.2027</time></strong>.</p>
       </div>
       <form class="form" id="rsvpForm" method="post" action="https://script.google.com/macros/s/AKfycbzMAOmmkdAuMfFmcOq7Ujx8y9eVoI0EnrNYakhwNJeQIpzzSr9S1VOfw7eaAISFi9OpKQ/exec" accept-charset="UTF-8">
         <input type="hidden" name="submission_id" value="">
@@ -504,6 +509,19 @@ body{font-family:UKIJLocal,Arial,sans-serif}
       </form>
     </div>
   </section>
+  <section class="section couple-story" id="about">
+    <div class="couple-photo-wrap">
+      <figure class="couple-photo-frame">
+        <img class="couple-main" id="coupleStudio" alt="Олег и Дарья" width="1000" height="1500" decoding="async">
+      </figure>
+    </div>
+    <div class="couple-copy">
+      <p class="eyebrow" style="color:var(--burg)">Олег & Дарья</p>
+      <h2>До встречи в самый важный для нас день</h2>
+      <p>24 июля 2027 года мы хотим собрать рядом людей, которые для нас важны. Будем счастливы разделить этот день с вами.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
