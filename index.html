@@ -102,11 +102,10 @@ button,input,select,textarea{font:inherit}
 .intro h2,.section-head h2,.dress h2,.venue-info h2{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.94;margin:.25em 0}
 .intro p:last-child{max-width:760px;margin:24px auto 0;line-height:1.9;color:#6f6259;position:relative;z-index:1}
 .couple-story{background:#f8f2ea;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;overflow:hidden}
-.couple-photo-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);width:100%;max-width:620px;margin:auto}
+.couple-photo-wrap{width:100%;max-width:390px;margin:auto}
 .couple-photo-frame{position:relative;aspect-ratio:9/16;min-width:0;margin:0;overflow:hidden;border-radius:14px;background:#e8dfd5;box-shadow:0 12px 30px rgba(55,34,27,.12)}
 .couple-photo-frame img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.couple-main{object-position:90% center;transform:scale(1.2);transform-origin:80% 65%}
-.couple-polaroid img{object-position:center;transform:scale(1.15);transform-origin:40% 90%}
+.couple-main{object-position:90% center}
 .couple-copy h2{font-size:clamp(2.8rem,7vw,5.2rem);line-height:.95;margin:.25em 0}
 .couple-copy p{color:#766a61;line-height:1.85;max-width:560px}
 
@@ -210,7 +209,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 
 @media(max-width:800px){
   .links{display:none}.dress,.venue,.rsvp-grid,.couple-story{grid-template-columns:1fr}.mood{grid-template-columns:1fr}
-  .couple-photo-wrap{max-width:540px}
+  .couple-photo-wrap{max-width:390px}
   .couple-copy{text-align:center}
   .couple-copy p{margin-left:auto;margin-right:auto}
   .venue-visual{min-height:410px}.faq{grid-template-columns:1fr}.envelope{height:315px}
@@ -220,12 +219,12 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
   .btn-ghost{margin:10px 0 0}.invite-card{top:58px;height:225px}.envelope.open .invite-card{transform:translateY(-125px)}
   .seal{top:158px}.gate-kicker{margin-bottom:10px}
   .couple-photo-frame{border-radius:10px}
-  .couple-photo-wrap{gap:10px}
+  .couple-photo-wrap{max-width:320px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.flap,.invite-card,.seal,.envelope-scene{transition-duration:.01ms!important}}
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-photo-grid">
+<body class="locked" data-site-revision="20261202-single-photo">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -273,9 +272,6 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
     <div class="couple-photo-wrap">
       <figure class="couple-photo-frame">
         <img class="couple-main" id="coupleStudio" alt="Олег и Дарья" width="1000" height="1500" decoding="async">
-      </figure>
-      <figure class="couple-photo-frame couple-polaroid">
-        <img id="couplePolaroid" alt="Олег и Дарья вместе" width="700" height="1244" decoding="async">
       </figure>
     </div>
     <div class="couple-copy">
@@ -435,16 +431,13 @@ function base64WebpUrl(base64){
   return URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
 }
 async function loadWeddingPhotos(){
-  const [studioB64,polaroidB64,venueB64]=await Promise.all([
+  const [studioB64,venueB64]=await Promise.all([
     readImagePayload(["assets/payload/studio_00.txt?v=4","assets/payload/studio_01.txt?v=4"]),
-    readImagePayload(["assets/payload/polaroid_00.txt?v=4","assets/payload/polaroid_01.txt?v=4","assets/payload/polaroid_02.txt?v=4","assets/payload/polaroid_03.txt?v=4"]),
     readImagePayload(["assets/payload/venue_00.txt?v=4","assets/payload/venue_01.txt?v=4","assets/payload/venue_02.txt?v=4","assets/payload/venue_03.txt?v=4"])
   ]);
   const studio=document.getElementById("coupleStudio");
-  const polaroid=document.getElementById("couplePolaroid");
   const venue=document.querySelector(".venue-visual");
   if(studio) studio.src=base64WebpUrl(studioB64);
-  if(polaroid) polaroid.src=base64WebpUrl(polaroidB64);
   if(venue){
     const venueUrl=base64WebpUrl(venueB64);
     venue.style.backgroundImage='linear-gradient(to top,rgba(35,23,20,.34),transparent 55%),url("'+venueUrl+'")';
