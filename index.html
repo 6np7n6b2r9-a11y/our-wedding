@@ -331,9 +331,20 @@ h1,h2,h3,h4,h5,h6,summary,.envelope-seal{font-family:DiplomaLocal,UKIJTor,Arial,
 .diploma-clothes{--dw:6.80000em;--da:204/32;--ds:218.6274510% 3596.8750000%;--dp:0% 93.8337802%}
 .diploma-phone1{--dw:6.40000em;--da:192/32;--ds:232.2916667% 3596.8750000%;--dp:0% 96.8722073%}
 .diploma-phone2{--dw:2.96667em;--da:89/33;--ds:501.1235955% 3487.8787879%;--dp:0% 100.0000000%}
+
+/* Black-and-white portrait next to the welcome text; closing message only. */
+.intro-with-portrait{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(28px,6vw,88px)}
+.intro-copy{min-width:0;text-align:left}
+.intro-copy p:last-child{margin:24px 0 0}
+.intro-portrait{margin:0 auto;width:100%;max-width:420px;min-width:0}
+.intro-portrait img{display:block;width:100%;height:auto;border-radius:0}
+.closing-text{display:block;text-align:center}
+.closing-text .couple-copy{max-width:860px;margin-inline:auto}
+.closing-text .couple-copy p{margin-inline:auto}
+@media(max-width:800px){.intro-with-portrait{grid-template-columns:minmax(0,1fr);gap:30px}.intro-copy{text-align:center}.intro-copy p:last-child{margin-inline:auto}.intro-portrait{max-width:360px}}
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-diploma-ukij">
+<body class="locked" data-site-revision="20261202-portrait-intro">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -378,10 +389,14 @@ h1,h2,h3,h4,h5,h6,summary,.envelope-seal{font-family:DiplomaLocal,UKIJTor,Arial,
 </header>
 
 <main>
-  <section class="section center intro">
-    <p class="eyebrow" style="color:var(--burg)">дорогие родные и друзья</p>
+  <section class="section intro intro-with-portrait">
+    <div class="intro-copy"><p class="eyebrow" style="color:var(--burg)">дорогие родные и друзья</p>
     <h2><span class="diploma-label"><span class="diploma-readable">Приглашаем вас прожить этот день вместе с нами</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-intro1"></span><span class="diploma-line diploma-intro2"></span></span></span></h2>
     <p>В этот особенный день нам хочется собрать рядом самых близких людей. Приглашаем вас стать частью нашей истории, разделить нашу радость и вместе создать тёплые воспоминания.</p>
+    </div>
+    <figure class="intro-portrait">
+      <img src="assets/couple-portrait-bw.jpg" width="960" height="1280" alt="Олег и Дарья" loading="eager" decoding="async">
+    </figure>
   </section>
 
 
@@ -512,12 +527,7 @@ h1,h2,h3,h4,h5,h6,summary,.envelope-seal{font-family:DiplomaLocal,UKIJTor,Arial,
       </form>
     </div>
   </section>
-  <section class="section couple-story" id="about">
-    <div class="couple-photo-wrap">
-      <figure class="couple-photo-frame">
-        <img class="couple-main" id="coupleStudio" alt="Олег и Дарья" width="1000" height="1500" decoding="async">
-      </figure>
-    </div>
+  <section class="section center couple-story closing-text" id="about">
     <div class="couple-copy">
       <p class="eyebrow couple-names" style="color:var(--burg)"><img class="script-names" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAACqAQMAAAAgILrYAAAABlBMVEV0GjF0GjHlGNySAAAAAnRSTlMA/1uRIrUAAAtWSURBVHja7Zu9jyRHGcZ/Vd3MtOzRTQdGHlmrmxbOEFgTgNjg5G1E4tABCZaDIXO44QUnb9kQEPpPmAyHFzggowBLOLyAwAIhlSULHQnuky5oTn1dBFXVH7Mz023vts5I7mBvdq673no/nuf9qF747voWXUurJ10/sraYVMCF5ez0HWc3Wl9YM3SLvfbN2pZfwwODNvyL2vtmbu3gtmT4sPnvkID4zf1vSuDuSAFCPx4S8P39L+bwRPxcjRMg2Q0JuObjc56n/PlynICFVVyc3sz5flhoPgX7u5FBWhEN4MAItefiGuDOOAG2YK3un4xjHe3HaAEQqXEo0Dw4jaRI7QmwVnlLjbjmVgnD7KQAor091d50I2E2V3sr7F2zPfnzgOLNGAHrirsgTpnzDos9Fxj39WpMmG4r3hnYw360ZOwAUfB0ZBAZQJ+EQX+rzgXzYiBOnQaCQgz7qidA8Axg9YhyhACJmeUDy5+T931eAmxzno+KUqfo9sQ9RT8efYKtB0LDa5BYXhqC4p4RUzQQ1UN7dwLSeiDYACN7IZBZBcQV2HxYQFYNwkUS90yR1wBJOU6DvBTboTv1vPerqgDSAk5nEidAFXKIsuJ+vAsXRJkZpYFgT/8DV6LO+s89Asj1ADydAImZD8fyeV8hDaBcQA0XdcoR2QlHrPsbdVWOsIN0Kt121GKQraKegNQCyMFiyglI7DAMsr6XshogrgczjvQ4G8wadd9LeQWQ0P4cKFsGYZD3WVmVAGk1zkRZ5TP3KWV/2YdBAZCNrH2vCp+NT0R0afarEOCiuJYnDptoROfR51Lp9pKPbFmsmQ1qYNVeAgFwegxqIDCz4cpMXW9GxIjNOxPpxaAG/cySdA01KEC2sXH8vn5Apl6eGqmBGgTyfu1QOYoZZ6J4TPnXjxcHgMSO9EFznzqRb/q4LsbxtBOQ1J4p5Il8M8Lzp7vMgSvts4gyvlYYJSANVHTCpNl+CQCEUq8cUzoyEBX92kcwYulONiyjUG8eBfJXuo9rTzHDHYgEsiDguM+k4eszRaT3rZIc7SVi/eRQaJyuiu5t/K0HSXdeAstgmOSjA/EZqKgALvT1yP3jW81evPEXtI3veQxcBvMuD8EubgNA6OwMMMyFCo1t9MwYL6Cv6dkWEPolEL8O+NqfqVR7yL/z5G0JrHg1yZEupuOS1AlQoX90lPdaCsyeP4dZU9bea9PLQXRvHj0WQMxrVRYoZFWI5CCSf58Aq6fAXAUr3M9g7sS0VXtqm4pEa1AI+BiInWRXGEsAveowpku+2wK4I5r2BliJ149RkUCRAVLsWgbMc7nPRTmAzAHUDnilE5aKX/Gl6pF3Sx+z0AhK1Zruysns4sW4mUQMEQp4GMTHBniP59sD1R1Ck1SQg+TlHp3EQQO16QTFDCC2WIQJLkg0iB181OfWhoo2ZTMOiIOPZX2drnUDhqQmpu16UuW0/6zP2Y1Z8gIUxM6oPkor8j0Boo3VTcUMVFKF5sDRz98OlI8+PQgU1JtWM98fSpA2IE0BbASQl0DUREROTg1uetDWN8YDWqApgcRlxjwEgiqbqqJbYbiukAWzxsrvH6prZMOsEviB9f4G1U3Y8hoHG1frsSJtArHa+zfrtGkkxChiIK07VUNmBEVfgIsZLR1PPuQs8Gyz8WYB1flZk1iPjAjSQnjT6UaD2n+eNVCJUcJw3sTJwdQYqqIFaQ1v1aGvCpU3EtP2yZ3Zn8Oi1Fy2bgxGzHvjkMYalWt2ciBr7lYxGmTn8YVTI65ILS8rYcThsq7XB8KKvPTm6rL41XUnr5p9ZTVvILVs3Biu3YGkkLsFS9e45aYpKBPUAbquSICKT4hVHJywn3stAStOvaKraVovFYja0XkXB5tGjZyo6JRhh2vQEFFbgUFQIDCgyCi2J0rHDSmo8mxHcqB61teZQnhLGh8+GvtlClTOSRKoZKdX3pKV8OSfijdIa7f7TB/sf8z12hABeXwXFtLTueyO18N4T3D3S6jIOllFwa5nrKZ/8q7SxCgkSlkSUkpUCZuOAKnYIjQ5EjI4Bx/b+eGOQXngJNb9Fiz6rENcm74PUqSCAj4ALsnLHgR0zzhhuVkvkmPrZmGvg6SArexiWEIEym1OGFRwjDoQTKEPdEyBDd9IkJBTxJi+D2ZuH4Gr0FC4Kk0danBD97GCyi2eVZDUTmml3GK6I2BB7BVOLCCVOFrcFh2cbXrNSeqYR/jRrVSy28QksGiiI3I99MG+UHQIagul231eAlWCiUsJZCjirolKKFkBKq2923R7KJJ3Wa9s2jQXdm5xVUDmeCTm/VQ32a6LYUeuFVC70DvcaChESCIu7CjcbXmZQkKCXWoLM2SbB7dksOnkkcS21aHptWoVSB9acxdjyt+kCmpFsYArjbN4C2Tygi3Uro9fdVqGa21mTmxDqQUGgQlLZVWW8q7lw8saso6A4M62VEnrY7OgOiPxur3SoDBGIzCUj7IvLkEUFZROQO1zpTJCNya7bJiiHzIANm3mgQ8RaDcwcASVFwny49rVhRs/DFEe8loqMscPwpB1k2Ufxm+FeaAwDTGlgQP+lf9DVcSqhC2y8eMC4VO+27aGsj/uLFpAm1DRzHLo8BygzL/VOyl8LysQ3WnLClC1W8eEkrY5qCyBvA3Yx8LDYN7ql1nHAfoZn1GyAKRGgnVbfoi0JJCbtnwJnleBLlWbDZx3fugG2FntFvEMmGcFKwyx6ozTTC8qmQGmBXK1l2BDlP6hPwzOKoFyI/NNDtY98iE7kBrcUZEOAFC6U7DEPXkkLqtEjzwLVAHIfmRu2KKZdfYUK2iOinQAwJ3gohpQnWmJ72kWufs/VSL5D6gCCxVo4YCMBP7Eo847B6qtYVQ4ws6xsh+rudv6j1v7xjz2uSQpHUcpVkED4945KNuo9KdS7bHKB6DbI3OhNID4xLtcFyRoJJqatAA197uUgFGFX0roMPaS7tNlx4eiI0+6QfDskQuAWLn4cJDNDPASFrZOQJGDeLsTlTqcSglXi6oMdI5q5S2cj3/mmWQOvOvxVrmjqVUYGAFzDXMFopg5l10441chaq4MrE3UORZ105vIdR0l50vNV3XMuoISC2sMbzIPlV0Gryog8QJMzhmgun11kUbMVEPtOcC9jzxVnpcIU0P2NMzbPti1MEeUcB+gOgcewFpjoH0P4qKAqJy1Q51lCTCvwuNmrufrasaVgftRCcu/wpvc8xrY3yLeA/iFx2WRRQbQ4VjFJFDPZvy9UeczQJSfOu6Oo13Fq1lVCbWDOC7h6U/hC37SWJS1AlgqNxqaF2uAu5EJY0ng6vNlqGIuajqvPfBgiTD3L4ooqoF7a+0Yc/kb055ndEa490C4Z5fhUGJZAWtrm9uttbZ95qICa64KYQtg3d7WljzdWdaiDZKwxLyG7rs1F9baziNLAxdY49qyKCgmRgyem7POgeOR9lzqmw7H1YiXZG4g4Dk5LQhuNsY/cpJnYOC8dm5vIliv4Eenbxlz3HL8WtYMvZqyrG6iwVNh7u4GjkiqGznB2qHnL8obOT/l04E78nLU8dWx68nwsWXBtNext2HlLa0vpgHggcHCVFdkJ9YgnlpAUk8sIJ3ayUfPTW9LwNFjzdsSkL8oIN+WBuKF4ez2nDyxgHhqDY4C+bYEHM/ItyTg+KtS8v8dZ7ekwQvE2S1pEE8tIKknFnCiMJUTw+CWBLxAGNxSurET0fWimR5NnA/iemIBq2piAdnjiQXkZqLoCWNUq6YVcPKPEG5komo4iG4mwDdmq6dTCfCvWWTFxIWX3k1GQnrQxzfUYAewmFDA5wCbp5NZyE2GJ4MZbjgd1dOtjzDhBfuprgdEU1oI1vZr/PntN0v3Nd9d3/brf84EtzkLMI0TAAAAAElFTkSuQmCC" width="768" height="170" alt="Олег и Дарья"></p>
       <h2><span class="diploma-label"><span class="diploma-readable">До встречи в самый важный для нас день</span><span class="diploma-art" aria-hidden="true"><span class="diploma-line diploma-end1"></span><span class="diploma-line diploma-end2"></span></span></span></h2>
@@ -551,13 +561,8 @@ function base64WebpUrl(base64){
   return URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
 }
 async function loadWeddingPhotos(){
-  const [studioB64,venueB64]=await Promise.all([
-    readImagePayload(["assets/payload/studio_00.txt?v=4","assets/payload/studio_01.txt?v=4"]),
-    readImagePayload(["assets/payload/venue_00.txt?v=4","assets/payload/venue_01.txt?v=4","assets/payload/venue_02.txt?v=4","assets/payload/venue_03.txt?v=4"])
-  ]);
-  const studio=document.getElementById("coupleStudio");
+  const venueB64=await readImagePayload(["assets/payload/venue_00.txt?v=4","assets/payload/venue_01.txt?v=4","assets/payload/venue_02.txt?v=4","assets/payload/venue_03.txt?v=4"]);
   const venue=document.querySelector(".venue-visual");
-  if(studio) studio.src=base64WebpUrl(studioB64);
   if(venue){
     const venueUrl=base64WebpUrl(venueB64);
     venue.style.backgroundImage='url("'+venueUrl+'")';
