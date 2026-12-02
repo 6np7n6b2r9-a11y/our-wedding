@@ -76,21 +76,7 @@ button,input,select,textarea{font:inherit}
 /* SITE */
 .hero{
   min-height:100svh;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden;
-  background:
-    radial-gradient(circle at 20% 25%,rgba(167,72,92,.38),transparent 28%),
-    radial-gradient(circle at 82% 66%,rgba(168,171,111,.34),transparent 33%),
-    linear-gradient(138deg,#351019 0%,#68152b 42%,#444a32 100%);
-}
-.hero:before{
-  content:"";position:absolute;inset:-20%;
-  background:
-    radial-gradient(ellipse at 22% 20%,transparent 0 12%,rgba(255,255,255,.035) 12.5% 13%,transparent 13.5%),
-    radial-gradient(ellipse at 75% 70%,transparent 0 18%,rgba(255,255,255,.03) 18.5% 19%,transparent 19.5%);
-  transform:rotate(-8deg);
-}
-.hero:after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:170px;
-  background:linear-gradient(to top,rgba(20,13,11,.35),transparent);
+  background:var(--burg);
 }
 .nav{
   position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;
@@ -104,10 +90,9 @@ button,input,select,textarea{font:inherit}
 .hero h1{font-size:clamp(4.6rem,15vw,10.4rem);line-height:.8;margin:.18em 0 .16em}
 .amp{font-style:italic;color:#d6d0a4}
 .hero-date{font:1.55rem Georgia,serif;letter-spacing:.09em}
-.hero-line{width:90px;height:1px;background:#ffffff66;margin:22px auto}
 .lead{max-width:650px;margin:20px auto 26px;line-height:1.8;color:#f4e9df}
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px auto}
-.count-item{min-width:84px;padding:13px;border:1px solid #ffffff38;border-radius:999px;background:rgba(255,255,255,.06);backdrop-filter:blur(5px)}
+.count-item{min-width:84px;padding:13px;background:transparent}
 .count-item strong{display:block;font:1.8rem Georgia,serif}
 .count-item span{font-size:.61rem;letter-spacing:.13em;text-transform:uppercase;color:#f5e9df}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;font-weight:700;font-size:.84rem}
@@ -117,10 +102,6 @@ button,input,select,textarea{font:inherit}
 .section{padding:clamp(72px,10vw,140px) clamp(20px,8vw,120px)}
 .center{text-align:center}
 .intro{position:relative;background:var(--cream);overflow:hidden}
-.intro:before,.intro:after{
-  content:"";position:absolute;width:190px;height:420px;border:1px solid rgba(85,92,61,.18);border-radius:50%;transform:rotate(28deg)
-}
-.intro:before{left:-105px;top:-140px}.intro:after{right:-120px;bottom:-180px;transform:rotate(-24deg)}
 .intro h2,.section-head h2,.dress h2,.venue-info h2{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.94;margin:.25em 0}
 .intro p:last-child{max-width:760px;margin:24px auto 0;line-height:1.9;color:#6f6259;position:relative;z-index:1}
 .couple-story{background:#f8f2ea;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;overflow:hidden}
@@ -132,10 +113,6 @@ button,input,select,textarea{font:inherit}
 .couple-copy p{color:#766a61;line-height:1.85;max-width:560px}
 
 .dark{background:#221916;color:var(--cream);position:relative;overflow:hidden}
-.dark:after{
-  content:"";position:absolute;right:-90px;top:-70px;width:320px;height:320px;border-radius:50%;
-  background:radial-gradient(circle,var(--burg) 0 18%,transparent 19% 100%);opacity:.22
-}
 .section-head{max-width:760px;margin-bottom:46px;position:relative;z-index:1}
 .section-head p:last-child{line-height:1.7;color:#766a61}
 .dark .section-head p:last-child{color:#e7d8cb99}
@@ -145,40 +122,16 @@ button,input,select,textarea{font:inherit}
 .row h3{font-size:1.8rem;margin:0 0 8px;color:#fff}
 .row p{margin:0;color:#d7c8bd;line-height:1.7}
 
-.concept{background:linear-gradient(180deg,#9a9d70,#85895f);color:#1f1b16;position:relative;overflow:hidden}
-.concept:before{
-  content:"";position:absolute;inset:0;opacity:.22;
-  background:repeating-linear-gradient(112deg,transparent 0 28px,rgba(255,255,255,.18) 29px 30px,transparent 31px 58px)
-}
-.mood{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:1}
-.mood-card{min-height:320px;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 40px rgba(54,49,33,.16);overflow:hidden;position:relative}
-.mood-card:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(26,18,17,.58),transparent 64%)}
-.mood-card:nth-child(1){background:radial-gradient(circle at 45% 25%,#a42d50 0 10%,transparent 11%),linear-gradient(145deg,#f0e7dc,#b9aa93)}
-.mood-card:nth-child(2){background:radial-gradient(circle at 62% 34%,#6d1429 0 12%,transparent 13%),linear-gradient(150deg,#8f9467,#606643)}
-.mood-card:nth-child(3){background:radial-gradient(circle at 50% 44%,#ffcf78 0 3%,transparent 4%),linear-gradient(150deg,#3b171f,#1e1714)}
-.mood-card strong,.mood-card span{position:relative;z-index:1;color:#fff}
-.mood-card strong{font:2rem Georgia,serif}.mood-card span{font-size:.78rem;letter-spacing:.08em;margin-top:7px}
-
 .dress{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;background:#fbf8f3}
 .dress p{color:#766a61;line-height:1.8}
 .palette{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-.swatch span{display:block;width:86px;height:86px;border-radius:50%;background:var(--c);border:7px solid #fff;box-shadow:0 0 0 1px rgba(59,42,36,.22),0 10px 25px rgba(59,42,36,.09)}
+.swatch span{display:block;width:86px;height:86px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:none}
 .swatch small{display:block;text-align:center;margin-top:9px;color:#766a61}
 
 .venue{display:grid;grid-template-columns:1.05fr .95fr;background:#f1e8de}
 .venue-visual{
   min-height:600px;position:relative;overflow:hidden;
   background:#48503a center/cover no-repeat;
-}
-.venue-visual:before{
-  content:"Бригантина";position:absolute;left:24px;top:24px;
-  padding:10px 14px;border-radius:999px;background:rgba(71,16,30,.84);
-  color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
-  backdrop-filter:blur(5px);
-}
-.venue-visual:after{
-  content:"53.467739, 49.390422";position:absolute;left:50%;bottom:9%;transform:translateX(-50%);
-  color:#fff;font-size:.78rem;letter-spacing:.16em;white-space:nowrap
 }
 .venue-info{padding:clamp(55px,8vw,100px);align-self:center}
 .venue-info p{color:#766a61;line-height:1.8}
@@ -188,16 +141,10 @@ button,input,select,textarea{font:inherit}
 .facts div{border-top:1px solid rgba(59,42,36,.18);padding-top:13px}
 .adult-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--burg);color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
 .route-section{background:#231a17;color:#fff;position:relative;overflow:hidden}
-.route-section:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 20%,rgba(116,26,49,.28),transparent 24%),radial-gradient(circle at 90% 75%,rgba(143,148,103,.2),transparent 28%)}
 .route-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;position:relative;z-index:1}
-.route-card{padding:28px;border:1px solid #ffffff20;border-radius:22px;background:#ffffff08;backdrop-filter:blur(5px)}
+.route-card{padding:28px;border:1px solid #ffffff20;border-radius:12px;background:transparent}
 .route-card h3{font-size:2rem;margin:0 0 8px}
 .route-card p{color:#d8ccc4;line-height:1.7}
-.route-track{display:flex;align-items:center;gap:10px;margin:26px 0 22px}
-.route-node{width:14px;height:14px;border-radius:50%;background:#b4b37c;box-shadow:0 0 0 5px #ffffff0e}
-.route-line{height:1px;flex:1;background:linear-gradient(90deg,#b4b37c,#8d2843);position:relative}
-.route-line:after{content:"›";position:absolute;right:-4px;top:50%;transform:translateY(-52%);font-size:1.8rem;color:#8d2843}
-.route-labels{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#cdbdad}
 .contact-strip{margin-top:36px;padding:clamp(22px,4vw,40px);border-radius:20px;background:var(--cream);border:1px solid rgba(71,16,30,.14);color:var(--brown);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:26px;align-items:center}
 .contact-strip .eyebrow{display:block;color:var(--burg);margin:0 0 10px;font-family:Arial,sans-serif;font-size:.7rem;letter-spacing:.22em;font-weight:700}
 .contact-strip h3{margin:0;color:var(--burg-deep);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:400;line-height:1.15}
@@ -215,8 +162,7 @@ button,input,select,textarea{font:inherit}
 .faq summary{font:1.45rem Georgia,serif;cursor:pointer;color:var(--burg-deep)}
 .faq p{color:#766a61;line-height:1.7}
 
-.rsvp{background:linear-gradient(145deg,#5a1227,#7a1c37 55%,#4d5438);color:#fff;position:relative;overflow:hidden}
-.rsvp:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.08),transparent 25%),radial-gradient(circle at 88% 84%,rgba(255,255,255,.05),transparent 28%)}
+.rsvp{background:var(--burg);color:#fff;position:relative;overflow:hidden}
 .rsvp-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;position:relative;z-index:1}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form label{font-size:.8rem;letter-spacing:.02em}
@@ -230,7 +176,7 @@ footer strong{display:block;font:2.7rem Georgia,serif;margin-bottom:8px;color:#f
 footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem;text-transform:uppercase}
 
 @media(max-width:800px){
-  .links{display:none}.dress,.venue,.rsvp-grid,.couple-story{grid-template-columns:1fr}.mood{grid-template-columns:1fr}
+  .links{display:none}.dress,.venue,.rsvp-grid,.couple-story{grid-template-columns:1fr}
   .couple-photo-wrap{max-width:390px}
   .couple-copy{text-align:center}
   .couple-copy p{margin-left:auto;margin-right:auto}
@@ -268,7 +214,6 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 .route-section .section-head p:last-child{color:#d8ccc4}
 .dark .section-head p:last-child{color:#e7d8cb}
 .route-card{min-width:0}
-.route-labels{gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
 .btn{text-align:center;line-height:1.35;padding-top:12px;padding-bottom:12px}
 .btn:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .venue-info{min-width:0;overflow-wrap:break-word}
@@ -284,8 +229,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
   .section{padding:52px 20px}
   .hero h1{font-size:clamp(2.9rem,11.5vw,4.5rem);line-height:1.06}
   .hero-inner{padding:36px 18px 46px}
-  .hero-line{margin:17px auto}
-  .hero-date{margin:12px 0}
+    .hero-date{margin:12px 0}
   .countdown{margin:20px auto;gap:8px}
   .count-item{min-width:74px;padding:10px}
   .count-item strong{font-size:1.5rem}
@@ -295,8 +239,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
   .time{font-size:1.4rem}
   .row h3,.route-card h3{font-size:1.45rem;line-height:1.2}
   .route-card{padding:19px}
-  .route-labels{font-size:.66rem}
-  .route-card .btn,.route-section>.btn{width:100%}
+    .route-card .btn,.route-section>.btn{width:100%}
   .swatch span{width:68px;height:68px;border-width:5px}
   .swatch small{font-size:.76rem}
   .form{grid-template-columns:minmax(0,1fr)}
@@ -310,7 +253,7 @@ footer .date{display:block;margin-top:10px;letter-spacing:.18em;font-size:.72rem
 body{font-family:UKIJLocal,Arial,sans-serif}
 .hero h1{width:min(100%,660px);margin:26px auto 8px;line-height:1}
 .hero h1 .script-names{filter:brightness(0) invert(1)}
-.hero{background:linear-gradient(140deg,#47101e 0%,#741a31 62%,#5c162a 100%)}
+.hero{background:var(--burg)}
 @media(max-width:560px){.hero h1{width:min(100%,440px);margin:20px auto 7px}}
 
 /* Bride's review: clean header, centered 3+2 palette, named venue */
@@ -324,9 +267,16 @@ body{font-family:UKIJLocal,Arial,sans-serif}
 .venue-subtitle{color:var(--burg);font-size:clamp(1.35rem,2.5vw,1.85rem);margin:18px 0 12px;line-height:1.3}
 @media(max-width:800px){.nav{display:none}.palette-row{gap:14px}.palette-row .swatch{width:90px;flex-basis:90px}}
 @media(max-width:360px){.palette-row{gap:8px}.palette-row .swatch{flex-basis:78px}.palette-row .swatch span{width:60px;height:60px}}
+
+/* Flat, solid-color sections: keep the approved palette and functional controls. */
+.couple-photo-frame{box-shadow:none}
+.rsvp-deadline{background:transparent}
+.hero h1{margin-bottom:20px}
+.route-card h3{margin-bottom:16px}
+.route-card p{margin:0 0 20px}
 </style>
 </head>
-<body class="locked" data-site-revision="20261202-bride-review">
+<body class="locked" data-site-revision="20261202-flat-design">
 
 <div class="envelope-scene" id="envelopeScene" aria-label="Свадебное приглашение">
   <button type="button" class="envelope-art-frame" id="openInvitation" aria-label="Открыть приглашение Олега и Дарьи">
@@ -357,7 +307,7 @@ body{font-family:UKIJLocal,Arial,sans-serif}
   <div class="hero-inner">
     <p class="eyebrow">мы женимся</p>
     <h1 id="names"><img class="script-names" src="data:image/png;base64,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" width="768" height="170" alt="Олег и Дарья"></h1>
-    <div class="hero-line"></div>
+
     <p class="hero-date" id="date">24 июля 2027</p>
     <div class="countdown" aria-label="Обратный отсчёт до свадьбы">
       <div class="count-item"><strong id="cdDays">—</strong><span>дней</span></div>
@@ -380,7 +330,7 @@ body{font-family:UKIJLocal,Arial,sans-serif}
 
   <section class="section dark" id="program">
     <div class="section-head">
-      <p class="eyebrow">24 • 07 • 2027</p>
+      <p class="eyebrow">24.07.2027</p>
       <h2>Программа дня</h2>
       <p>С нетерпением ждём встречи с вами!</p>
     </div>
@@ -424,9 +374,9 @@ body{font-family:UKIJLocal,Arial,sans-serif}
   <a class="btn map-btn alt" href="https://www.google.com/maps?q=53.467739,49.390422" target="_blank" rel="noopener">Google Maps</a>
 </p>
       <div class="facts">
-        <div>🌲 Церемония и ужин на природе</div>
-        <div>📍 53.467739, 49.390422</div>
-        <div>🚗 Ниже есть маршруты из Самары и Тольятти</div>
+        <div>Церемония и ужин на природе</div>
+        <div>Координаты: 53.467739, 49.390422</div>
+        <div>Ниже есть маршруты из Самары и Тольятти</div>
       </div>
     </div>
   </section>
@@ -435,22 +385,18 @@ body{font-family:UKIJLocal,Arial,sans-serif}
     <div class="section-head">
       <p class="eyebrow" style="color:#b4b37c">как добраться</p>
       <h2>Маршрут до площадки</h2>
-      <p>Ниже — наглядная схема направления. Кнопки откроют точный автомобильный маршрут до места свадьбы.</p>
+      <p>Выберите город отправления, чтобы построить автомобильный маршрут до места свадьбы.</p>
     </div>
     <div class="route-grid">
       <article class="route-card">
-        <p class="eyebrow" style="color:#b4b37c">из Самары</p>
-        <h3>Самара → свадьба</h3>
-        <div class="route-track"><span class="route-node"></span><span class="route-line"></span><span class="route-node"></span></div>
-        <div class="route-labels"><span>Самара</span><span>53.467739, 49.390422</span></div>
+        <h3>Из Самары</h3>
+
         <p>Откройте карту — сервис построит актуальный автомобильный маршрут с учётом выбранной точки старта в Самаре.</p>
         <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&origin=Samara%2C+Russia&destination=53.467739%2C49.390422&travelmode=driving" target="_blank" rel="noopener">Построить маршрут</a>
       </article>
       <article class="route-card">
-        <p class="eyebrow" style="color:#b4b37c">из Тольятти</p>
-        <h3>Тольятти → свадьба</h3>
-        <div class="route-track"><span class="route-node"></span><span class="route-line"></span><span class="route-node"></span></div>
-        <div class="route-labels"><span>Тольятти</span><span>53.467739, 49.390422</span></div>
+        <h3>Из Тольятти</h3>
+
         <p>Для гостей из Тольятти маршрут сразу строится до точки проведения свадьбы.</p>
         <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&origin=Tolyatti%2C+Russia&destination=53.467739%2C49.390422&travelmode=driving" target="_blank" rel="noopener">Построить маршрут</a>
       </article>
@@ -526,7 +472,7 @@ body{font-family:UKIJLocal,Arial,sans-serif}
 
 <footer>
   <strong>Олег & Дарья</strong>
-  <span>До встречи на нашей свадьбе ♡</span>
+  <span>До встречи на нашей свадьбе</span>
   <span class="date">24 июля 2027</span>
 </footer>
 
@@ -557,7 +503,7 @@ async function loadWeddingPhotos(){
   if(studio) studio.src=base64WebpUrl(studioB64);
   if(venue){
     const venueUrl=base64WebpUrl(venueB64);
-    venue.style.backgroundImage='linear-gradient(to top,rgba(35,23,20,.34),transparent 55%),url("'+venueUrl+'")';
+    venue.style.backgroundImage='url("'+venueUrl+'")';
   }
 }
 loadWeddingPhotos().catch((error)=>console.error("Wedding photos:",error));
